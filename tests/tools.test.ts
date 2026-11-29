@@ -101,6 +101,7 @@ describe('get_timetables tool', () => {
     const client = makeMockClient();
     const result = await callTool(registerTimetablesTool, client);
     expect(result.text).toContain('keine');
+    expect(result.structuredContent).toEqual({ count: 0, timetables: [] });
   });
 
   test('returns formatted timetable list', async () => {
@@ -140,6 +141,7 @@ describe('get_substitutions tool', () => {
     const client = makeMockClient();
     const result = await callTool(registerSubstitutionsTool, client);
     expect(result.text).toContain('keine');
+    expect(result.structuredContent).toEqual({ planCount: 0, totalEntries: 0, plans: [] });
   });
 
   test('returns all entries when no filter given', async () => {
@@ -193,6 +195,25 @@ describe('get_substitutions tool', () => {
     const result = await callTool(registerSubstitutionsTool, client, { className: '99z' });
     expect(result.text).toContain('99z');
     expect(result.isError).toBeUndefined();
+    expect(result.structuredContent).toEqual({
+      planCount: 1,
+      totalEntries: 0,
+      plans: [{ date: '2026-03-20', lastUpdated: '20.03.2026 10:23', entries: [] }],
+    });
+  });
+
+  test('returns structured plans when DSB_CLASS matches nothing', async () => {
+    process.env[ENV_CLASS] = '99z';
+    const plan = makePlan([entryA, entryB]);
+    const client = makeMockClient({ getSubstitutions: vi.fn(() => Promise.resolve([plan])) });
+    const result = await callTool(registerSubstitutionsTool, client);
+    expect(result.text).toBe('Keine Vertretungen für Klasse "99z" gefunden.');
+    expect(result.structuredContent.totalEntries).toBe(0);
+    expect(result.structuredContent.planCount).toBe(1);
+    const plans = result.structuredContent.plans as SubstitutionPlan[];
+    expect(plans[0].date).toBe('2026-03-20');
+    expect(plans[0].entries).toEqual([]);
+    delete process.env[ENV_CLASS];
   });
 
   test('uses DSB_CLASS env var as default filter', async () => {
@@ -223,6 +244,7 @@ describe('get_news tool', () => {
     const client = makeMockClient();
     const result = await callTool(registerNewsTool, client);
     expect(result.text).toContain('keine');
+    expect(result.structuredContent).toEqual({ count: 0, news: [] });
   });
 
   test('returns formatted news list', async () => {
@@ -250,6 +272,7 @@ describe('get_documents tool', () => {
     const client = makeMockClient();
     const result = await callTool(registerDocumentsTool, client);
     expect(result.text).toContain('keine');
+    expect(result.structuredContent).toEqual({ count: 0, documents: [] });
   });
 
   test('returns formatted document list', async () => {
