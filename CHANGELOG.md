@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0](https://github.com/udondan/dsbmobile/compare/v1.5.0...v1.6.0) (2026-11-29)
+
+
+### Features
+
+* route substitution questions from get_timetables to get_substitutions ([#159](https://github.com/udondan/dsbmobile/issues/159)) ([940a161](https://github.com/udondan/dsbmobile/commit/940a161a52ca76a9defa0783a7d83fdd2b8d5a67))
+
+
+### Bug Fixes
+
+* return structured content for empty substitution and list results ([#166](https://github.com/udondan/dsbmobile/issues/166)) ([ec0095a](https://github.com/udondan/dsbmobile/commit/ec0095a825f9c00f6e119c216842a03e5da8213d)), closes [#165](https://github.com/udondan/dsbmobile/issues/165)
+
 ## [1.5.0](https://github.com/udondan/dsbmobile/compare/v1.4.1...v1.5.0) (2026-11-27)
 
 
