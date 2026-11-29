@@ -3,7 +3,9 @@ import { z } from 'zod';
 import { ENV_CLASS } from '../constants.js';
 import type { DsbmobileClient } from '../services/dsbmobile.js';
 import type { SubstitutionEntry, SubstitutionPlan } from '../types.js';
-import { errorResult, READ_ONLY_ANNOTATIONS, structuredResult, textResult } from './shared.js';
+import { errorResult, READ_ONLY_ANNOTATIONS, structuredResult } from './shared.js';
+
+const TRUNCATION_NOTE = '[Response truncated. Use the className filter to narrow results.]';
 
 /**
  * Registers the get_substitutions tool with the MCP server.
@@ -44,6 +46,8 @@ For just the list of plan URLs, use get_timetables instead.
 
 The className parameter is optional. If omitted, the DSB_CLASS environment variable
 is used as the default filter. If neither is set, all classes are returned.
+If the filter matches no entries, the plans are still returned with empty entries
+and totalEntries 0. If no plans are published, plans is an empty list.
 
 Error handling:
 - Returns an error message if authentication fails (check DSB_USERNAME and DSB_PASSWORD)
@@ -63,21 +67,27 @@ Error handling:
         const plans = await client.getSubstitutions();
 
         if (plans.length === 0) {
-          return textResult('Aktuell sind keine Vertretungspläne auf DSBmobile verfügbar.');
+          return structuredResult(
+            'Aktuell sind keine Vertretungspläne auf DSBmobile verfügbar.',
+            { planCount: 0, totalEntries: 0, plans: [] },
+            TRUNCATION_NOTE,
+          );
         }
 
         // The explicit param takes priority over the DSB_CLASS env var; without both show all
         const effectiveClass = className ?? process.env[ENV_CLASS];
         const filtered = filterByClass(plans, effectiveClass);
         const totalEntries = countEntries(filtered);
+        const text =
+          effectiveClass && totalEntries === 0
+            ? `Keine Vertretungen für Klasse "${effectiveClass}" gefunden.`
+            : formatSubstitutions(filtered, effectiveClass);
 
-        return effectiveClass && totalEntries === 0
-          ? textResult(`Keine Vertretungen für Klasse "${effectiveClass}" gefunden.`)
-          : structuredResult(
-              formatSubstitutions(filtered, effectiveClass),
-              { planCount: filtered.length, totalEntries, plans: filtered },
-              '[Response truncated. Use the className filter to narrow results.]',
-            );
+        return structuredResult(
+          text,
+          { planCount: filtered.length, totalEntries, plans: filtered },
+          TRUNCATION_NOTE,
+        );
       } catch (error) {
         return errorResult(error);
       }

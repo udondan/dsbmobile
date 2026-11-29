@@ -11,11 +11,6 @@ export const READ_ONLY_ANNOTATIONS = {
   openWorldHint: true,
 };
 
-/** A plain text response. */
-export function textResult(text: string): CallToolResult {
-  return { content: [{ type: 'text', text }] };
-}
-
 /** An error response with the message of the error. */
 export function errorResult(error: unknown): CallToolResult {
   const message = error instanceof Error ? error.message : 'An unexpected error occurred.';
@@ -64,13 +59,11 @@ export function registerListTool<T>(server: McpServer, options: ListToolOptions<
     async () => {
       try {
         const entries = await options.fetch();
-        return entries.length === 0
-          ? textResult(options.emptyMessage)
-          : structuredResult(
-              options.format(entries),
-              { count: entries.length, [options.key]: entries },
-              options.truncationNote ?? '[Response truncated due to length.]',
-            );
+        return structuredResult(
+          entries.length === 0 ? options.emptyMessage : options.format(entries),
+          { count: entries.length, [options.key]: entries },
+          options.truncationNote ?? '[Response truncated due to length.]',
+        );
       } catch (error) {
         return errorResult(error);
       }
