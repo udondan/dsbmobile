@@ -30,7 +30,8 @@ Inoffizielles Node.js-Paket für den Zugriff auf [DSBmobile](https://www.dsbmobi
 - [MCP-Server](#mcp-server)
   - [Docker MCP Toolkit](#docker-mcp-toolkit)
 - [Verfügbare MCP-Tools](#verfügbare-mcp-tools)
-- [Entwicklung](#entwicklung)
+- [Sicherheit](#sicherheit)
+- [Sicherheit und Mitwirken](#sicherheit-und-mitwirken)
 - [Lizenz](#lizenz)
 - [Disclaimer](#disclaimer)
 
@@ -347,40 +348,14 @@ Listet alle verfügbaren Dokumente und Dateien auf.
 - Es werden keine sensiblen Daten auf der Festplatte gespeichert
 - Der Server ist schreibgeschützt – er kann keine Daten auf DSBmobile verändern
 
-## Entwicklung
+## Sicherheit und Mitwirken
 
-```bash
-# Repository klonen
-git clone https://github.com/udondan/dsbmobile.git
-cd dsbmobile
-
-# Abhängigkeiten installieren
-bun install
-
-# TypeScript kompilieren
-bun run build
-
-# Im Watch-Modus kompilieren
-bun run dev
-
-# MCP-Server starten
-DSB_USERNAME=benutzername DSB_PASSWORD=passwort node dist/cli.js mcp
-
-# Tests ausführen
-bun run test
-
-# Lint
-bun run lint
-
-# Docker-Image bauen und einem Docker MCP Toolkit-Profil hinzufügen
-mise run docker-build                # docker build -t udondan/dsbmobile .
-mise run docker-register [profil]    # Standard-Profil: dsbmobile
-mise run docker                      # beides
-```
-
-Das lokal gebaute `udondan/dsbmobile:latest` ersetzt das öffentliche Image, das
-Docker MCP Toolkit nutzt also den lokalen Build. `docker pull udondan/dsbmobile`
-wechselt zurück.
+Sicherheitslücken bitte vertraulich melden, wie in
+[SECURITY.md](https://github.com/udondan/dsbmobile/blob/main/SECURITY.md)
+beschrieben, nicht in einem öffentlichen Issue. Einrichtung, Tests und
+Commit-Regeln für die Entwicklung stehen in
+[CONTRIBUTING.md](https://github.com/udondan/dsbmobile/blob/main/CONTRIBUTING.md).
+Beide Dateien sind auf Englisch.
 
 ## Lizenz
 
