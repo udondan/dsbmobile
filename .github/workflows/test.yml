@@ -1,5 +1,5 @@
 ---
-name: CI
+name: Test
 
 on:
   workflow_dispatch:
@@ -91,7 +91,7 @@ jobs:
               - Dockerfile
               - .dockerignore
               - docker-mcp.yml
-              - .github/workflows/ci.yml
+              - .github/workflows/test.yml
 
   test:
     runs-on: ubuntu-latest
