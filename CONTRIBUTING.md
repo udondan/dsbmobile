@@ -84,6 +84,11 @@ Docker image and lists its tools through the Docker MCP gateway, validates
 `server.json`, and runs actionlint, zizmor and qlty, which fails on new code
 smells compared to main.
 
+CodeQL (`.github/workflows/codeql.yml`) runs from the CI workflow, one analysis
+per language, each only when its `codeql-<language>` filter matches. The
+`required` job covers it: a skipped analysis passes, and an analysis fails on
+an alert of severity `error` or of security severity high or above.
+
 Node stays on the same major version as the base image of the `Dockerfile`, and
 Bun on the version of the Bun image there. Change them together.
 
