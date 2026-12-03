@@ -84,10 +84,6 @@ run = "bun run format"
 description = "Check formatting without writing"
 run = "bun run format:check"
 
-[tasks.markdownlint]
-description = "Lint markdown files"
-run = "bun run markdownlint"
-
 # ── Docker tasks ─────────────────────────────────────────────────────────────
 
 [tasks.docker-build]

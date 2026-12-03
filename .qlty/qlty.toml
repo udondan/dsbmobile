@@ -41,6 +41,8 @@ exclude_patterns = [
   "**/testdata/**",
   "**/vendor/**",
   "**/.claude/**",
+  # Responsible-Vibe docs are a committed tooling artifact, like .claude/.
+  "**/.vibe/**",
 ]
 
 test_patterns = [
@@ -82,6 +84,50 @@ name = "trufflehog"
 [[plugin]]
 name = "hadolint"
 
+# Lints the YAML workflows and config files. Only real YAML errors are fixed;
+# the stylistic rules triaged below stay off (see the triage blocks).
+[[plugin]]
+name = "yamllint"
+
+# Replaces the external markdownlint-cli2 step. Reads the existing
+# .markdownlint.json.
+[[plugin]]
+name = "markdownlint"
+
+# Standalone shell scripts (.github/scripts/*.sh, hooks/pre-commit). actionlint
+# only runs shellcheck over `run:` blocks, not over these files.
+[[plugin]]
+name = "shellcheck"
+
+[[plugin]]
+name = "shfmt"
+
+# Formats TypeScript/JavaScript only, like the `format` script (src/ tests/).
+# Markdown and YAML style are owned by markdownlint and yamllint, so prettier is
+# excluded from those file types below.
+[[plugin]]
+name = "prettier"
+package_file = "package.json"
+package_filters = ["prettier"]
+
+# Keep prettier off Markdown, YAML and JSON: those are not its job here, and a
+# cosmetic reflow would fight markdownlint/yamllint and release-please.
+[[exclude]]
+plugins = ["prettier"]
+file_patterns = [
+  "**/*.md",
+  "**/*.yml",
+  "**/*.yaml",
+  "**/*.json",
+  "**/*.jsonc",
+]
+
+# release-please owns CHANGELOG.md: its duplicate version headings and blank
+# lines are inherent to the generated format.
+[[exclude]]
+plugins = ["markdownlint"]
+file_patterns = ["CHANGELOG.md"]
+
 # The Docker MCP Toolkit expects exactly these label keys (com.docker.desktop.mcp*).
 [[triage]]
 match.rules = ["hadolint:DL3048"]
@@ -93,4 +139,22 @@ set.ignored = true
 [[triage]]
 match.rules = ["trivy:DS-0026"]
 match.file_patterns = ["Dockerfile"]
+set.ignored = true
+
+# GitHub Actions workflows must use the `on:` key, which yamllint reads as the
+# boolean True. Not a style choice we can change.
+[[triage]]
+match.rules = ["yamllint:truthy"]
+match.file_patterns = [".github/workflows/*.yml", ".github/workflows/*.yaml"]
+set.ignored = true
+
+# Line length, comment spacing and the document-start marker are formatting
+# preferences on hand-written YAML; the workflows read better as they are.
+[[triage]]
+match.rules = [
+  "yamllint:line-length",
+  "yamllint:comments",
+  "yamllint:document-start",
+]
+match.file_patterns = ["**/*.yml", "**/*.yaml"]
 set.ignored = true

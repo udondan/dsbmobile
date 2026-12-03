@@ -55,9 +55,9 @@ Die Zugangsdaten werden über Umgebungsvariablen übergeben:
 
 | Variable       | Pflicht | Beschreibung                                                                                        |
 | -------------- | ------- | --------------------------------------------------------------------------------------------------- |
-| `DSB_USERNAME` | ✅      | DSBmobile-Benutzername bzw. -ID                                                                     |
-| `DSB_PASSWORD` | ✅      | DSBmobile-Passwort                                                                                  |
-| `DSB_CLASS`    | ❌      | Standard-Klassenfilter für `get_substitutions` (z. B. `07b`). Kann pro Aufruf überschrieben werden. |
+| `DSB_USERNAME` | ✅       | DSBmobile-Benutzername bzw. -ID                                                                     |
+| `DSB_PASSWORD` | ✅       | DSBmobile-Passwort                                                                                  |
+| `DSB_CLASS`    | ❌       | Standard-Klassenfilter für `get_substitutions` (z. B. `07b`). Kann pro Aufruf überschrieben werden. |
 
 ## SDK
 
