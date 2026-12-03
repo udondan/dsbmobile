@@ -122,7 +122,6 @@ jobs:
       - run: bun run typecheck
       - run: bun run lint
       - run: bun run format:check
-      - run: bun run markdownlint
       # Only the coverage of the unit tests is uploaded. The integration tests
       # need the live account and don't run on push to main, so their coverage
       # would be missing from the report of main that Codecov compares with.

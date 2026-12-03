@@ -4,4 +4,3 @@ set -e
 mise run typecheck
 mise run lint
 mise run format:check
-mise run markdownlint

@@ -12,23 +12,23 @@ mise install
 mise run install   # bun install, and git hooks from hooks/
 ```
 
-The pre-commit hook in `hooks/` runs `typecheck`, `lint`, `format:check` and
-`markdownlint`.
+The pre-commit hook in `hooks/` runs `typecheck`, `lint` and `format:check`.
+Markdown is linted by the `markdownlint` qlty plugin (run with `qlty check`),
+not by a separate step.
 
-| Command                     | What it does                                                   |
-| --------------------------- | -------------------------------------------------------------- |
-| `mise run build`            | Compiles TypeScript to `dist/`.                                |
-| `mise run dev`              | Compiles on every change.                                      |
-| `mise run test`             | Compiles, then runs the tests.                                 |
-| `mise run test:watch`       | Runs the tests on every change.                                |
-| `mise run typecheck`        | Type-checks without writing files.                             |
-| `mise run lint`             | Runs ESLint. `mise run lint:fix` fixes what it can.            |
-| `mise run lint:tools`       | Checks the MCP tool descriptions with Glama's TDQS checks.     |
-| `mise run format`           | Formats with Prettier. `mise run format:check` only checks.    |
-| `mise run markdownlint`     | Lints the Markdown files.                                      |
-| `mise run inspect`          | Opens the MCP Inspector with the credentials from `.env`.      |
-| `mise run cli -- <command>` | Runs the CLI with the credentials from `.env`.                 |
-| `mise run docker`           | Builds the image and adds it to a Docker MCP Toolkit profile.  |
+| Command                     | What it does                                                  |
+| --------------------------- | ------------------------------------------------------------- |
+| `mise run build`            | Compiles TypeScript to `dist/`.                               |
+| `mise run dev`              | Compiles on every change.                                     |
+| `mise run test`             | Compiles, then runs the tests.                                |
+| `mise run test:watch`       | Runs the tests on every change.                               |
+| `mise run typecheck`        | Type-checks without writing files.                            |
+| `mise run lint`             | Runs ESLint. `mise run lint:fix` fixes what it can.           |
+| `mise run lint:tools`       | Checks the MCP tool descriptions with Glama's TDQS checks.    |
+| `mise run format`           | Formats with Prettier. `mise run format:check` only checks.   |
+| `mise run inspect`          | Opens the MCP Inspector with the credentials from `.env`.     |
+| `mise run cli -- <command>` | Runs the CLI with the credentials from `.env`.                |
+| `mise run docker`           | Builds the image and adds it to a Docker MCP Toolkit profile. |
 
 `mise run docker` is `docker-build` and `docker-register [profile]` (default
 profile `dsbmobile`). The local `udondan/dsbmobile:latest` takes the place of
