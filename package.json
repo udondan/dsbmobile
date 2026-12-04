@@ -53,8 +53,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit -p tsconfig.lint.json",
-    "lint": "eslint src/ tests/",
-    "lint:fix": "eslint --fix src/ tests/",
+    "lint": "oxlint --type-aware src/ tests/ && eslint src/ tests/",
+    "lint:fix": "oxlint --type-aware --fix src/ tests/ && eslint --fix src/ tests/",
     "lint:tools": "tdqs lint --command \"env DSB_USERNAME=lint DSB_PASSWORD=lint node dist/cli.js mcp\" --server-name dsbmobile --fail-on warning",
     "format": "prettier --write src/ tests/",
     "format:check": "prettier --check src/ tests/"
@@ -69,18 +69,18 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
     "@modelcontextprotocol/inspector": "2.17.0",
     "@types/node": "26.6.11",
+    "@typescript-eslint/parser": "8.74.0",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.16.0",
-    "eslint-config-prettier": "10.1.9",
-    "eslint-plugin-prettier": "5.5.7",
+    "eslint-plugin-oxlint": "1.96.0",
     "eslint-plugin-unicorn": "80.0.0",
     "mcp-tdqs": "0.2.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
     "prettier": "3.10.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0",
     "vitest": "5.1.2"
   },
   "overrides": {

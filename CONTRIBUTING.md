@@ -23,7 +23,7 @@ not by a separate step.
 | `mise run test`             | Compiles, then runs the tests.                                |
 | `mise run test:watch`       | Runs the tests on every change.                               |
 | `mise run typecheck`        | Type-checks without writing files.                            |
-| `mise run lint`             | Runs ESLint. `mise run lint:fix` fixes what it can.           |
+| `mise run lint`             | Runs oxlint and ESLint. `mise run lint:fix` fixes the rest.   |
 | `mise run lint:tools`       | Checks the MCP tool descriptions with Glama's TDQS checks.    |
 | `mise run format`           | Formats with Prettier. `mise run format:check` only checks.   |
 | `mise run inspect`          | Opens the MCP Inspector with the credentials from `.env`.     |
@@ -99,9 +99,13 @@ Bun on the version of the Bun image there. Change them together.
 - TypeScript in strict mode, target ES2022, modules `NodeNext`. Imports of
   local files use the `.js` extension.
 - Prettier: semicolons, single quotes, trailing commas, 100 characters per
-  line, 2 spaces. Prettier errors fail ESLint.
-- ESLint with the recommended and type-checked rules of typescript-eslint and
-  `eslint-plugin-unicorn`. Avoid abbreviations: `arguments_`, not `args`.
+  line, 2 spaces. `mise run format:check` and the `prettier` qlty plugin check it.
+- oxlint (`.oxlintrc.json`) with the recommended and type-checked rules of
+  typescript-eslint and the unicorn rules it implements. ESLint
+  (`eslint.config.js`) only runs the `eslint-plugin-unicorn` rules that oxlint
+  doesn't have. Avoid abbreviations: `arguments_`, not `args`.
+- Suppress a finding with `// oxlint-disable-next-line <plugin>/<rule>` or
+  `// eslint-disable-next-line unicorn/<rule>`, depending on which tool reports it.
 - Avoid `any`. Use `import type` for imports of types only.
 - Use the `private` keyword, not `#` private fields.
 - Use `async`/`await`, not `.then()` chains.
