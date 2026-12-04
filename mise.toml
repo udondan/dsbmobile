@@ -64,11 +64,11 @@ description = "Type-check without emitting files"
 run = "bun run typecheck"
 
 [tasks.lint]
-description = "Run ESLint"
+description = "Run oxlint and ESLint (unicorn rules oxlint lacks)"
 run = "bun run lint"
 
 [tasks."lint:fix"]
-description = "Auto-fix ESLint issues"
+description = "Auto-fix oxlint and ESLint issues"
 run = "bun run lint:fix"
 
 [tasks."lint:tools"]

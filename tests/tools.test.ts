@@ -346,8 +346,7 @@ describe.each(tools)('$name tool (shared behavior)', ({ register, method, data }
 
   test('returns a generic message when the client throws something that is not an error', async () => {
     const client = makeMockClient({
-      // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors
-      [method]: vi.fn(() => Promise.reject('boom')),
+      [method]: vi.fn().mockRejectedValue('boom'),
     });
     const result = await callTool(register, client);
     expect(result.isError).toBe(true);

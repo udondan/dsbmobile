@@ -102,6 +102,14 @@ name = "shellcheck"
 [[plugin]]
 name = "shfmt"
 
+# oxlint with the rules of .oxlintrc.json. The type-aware rules need
+# oxlint-tsgolint. ESLint stays for the unicorn rules oxlint doesn't implement
+# (see eslint.config.js) and runs through `bun run lint`.
+[[plugin]]
+name = "oxc"
+package_file = "package.json"
+package_filters = ["oxlint"]
+
 # Formats TypeScript/JavaScript only, like the `format` script (src/ tests/).
 # Markdown and YAML style are owned by markdownlint and yamllint, so prettier is
 # excluded from those file types below.

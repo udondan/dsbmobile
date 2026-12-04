@@ -84,6 +84,7 @@ jobs:
               - mise.toml
               - tsconfig*.json
               - eslint.config.js
+              - .oxlintrc.json
               - .prettierrc.json
               - .prettierignore
               - .markdownlint.json
