@@ -110,6 +110,13 @@ name = "oxc"
 package_file = "package.json"
 package_filters = ["oxlint"]
 
+# The root config files aren't part of a tsconfig that tsgolint finds, so the
+# type-aware rules see `error` types there. `bun run lint` doesn't lint them
+# either (src/ and tests/ only).
+[[exclude]]
+plugins = ["oxc"]
+file_patterns = ["eslint.config.js", "vitest.config.ts"]
+
 # Formats TypeScript/JavaScript only, like the `format` script (src/ tests/).
 # Markdown and YAML style are owned by markdownlint and yamllint, so prettier is
 # excluded from those file types below.
