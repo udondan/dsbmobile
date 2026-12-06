@@ -7,14 +7,28 @@ package manager. Run commands with `mise run <task>`, so the pinned versions
 are used. Use `bun` or `bunx` directly only when there is no task for it, and
 never `npm` or `npx`.
 
+For the git hooks you also need [qlty](https://docs.qlty.sh/cli/quickstart),
+[jq](https://jqlang.org/download/) and [mise](https://mise.jdx.dev).
+
 ```sh
 mise install
-mise run install   # bun install, and git hooks from hooks/
+mise run install   # bun install --frozen-lockfile
+mise run hooks
 ```
 
-The pre-commit hook in `hooks/` runs `typecheck`, `lint` and `format:check`.
-Markdown is linted by the `markdownlint` qlty plugin (run with `qlty check`),
-not by a separate step.
+`mise run hooks` links every script of `.githooks/` into the hooks directory
+shared by all worktrees. It installs one hook:
+
+- pre-commit: the fast checks of CI: `typecheck`, `lint` and `format:check`,
+  `qlty check --all` and the qlty smells that are new against `origin/main`.
+  When the commit changes `.github/` or `mise.toml`, also actionlint and
+  zizmor (offline) in the versions of `mise.toml`. Markdown is linted by the
+  `markdownlint` qlty plugin, not by a separate step. The slow checks (tests,
+  Docker, the live API) are left to CI.
+
+Never bypass the hooks with `--no-verify`. If you used the old hook setup
+(`core.hooksPath` set to `hooks/`), run `git config --unset core.hooksPath`
+once; that setting switches off other git hooks.
 
 | Command                     | What it does                                                  |
 | --------------------------- | ------------------------------------------------------------- |
