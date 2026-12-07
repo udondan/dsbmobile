@@ -17,7 +17,8 @@ mise run hooks
 ```
 
 `mise run hooks` links every script of `.githooks/` into the hooks directory
-shared by all worktrees. It installs one hook:
+shared by all worktrees. Run it again in the main checkout after a hook was
+added. It installs one hook:
 
 - pre-commit: the fast checks of CI: `typecheck`, `lint` and `format:check`,
   `qlty check --all` and the qlty smells that are new against `origin/main`.
