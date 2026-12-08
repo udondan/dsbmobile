@@ -94,13 +94,17 @@ name = "yamllint"
 [[plugin]]
 name = "markdownlint"
 
-# Standalone shell scripts (.github/scripts/*.sh, hooks/pre-commit). actionlint
+# Standalone shell scripts (.github/scripts/*.sh, .githooks/pre-commit). actionlint
 # only runs shellcheck over `run:` blocks, not over these files.
 [[plugin]]
 name = "shellcheck"
 
 [[plugin]]
 name = "shfmt"
+
+# qlty doesn't detect the git hooks by their shebang, so list them by path.
+[file_types.shell]
+globs = ["*.sh", "*.bash", ".githooks/*"]
 
 # oxlint with the rules of .oxlintrc.json. The type-aware rules need
 # oxlint-tsgolint. ESLint stays for the unicorn rules oxlint doesn't implement
