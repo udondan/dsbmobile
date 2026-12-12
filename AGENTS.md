@@ -1,0 +1,141 @@
+# Agent Guidelines for @udondan/dsbmobile
+
+Instructions for coding agents. `CLAUDE.md` is a symlink to this file.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change anything: its rules for setup, tests and commits apply to agents too.
+
+Run `mise run hooks` before the first commit, and never bypass the git hooks with `--no-verify`.
+
+## Paths
+
+Never use user-specific or host-specific absolute paths — not in shell commands, not in config files, not in settings, not anywhere. Always use relative paths from the current working directory. The shell is already in the right directory.
+
+- Git: `git status`, never `git -C /absolute/path status`
+- Permissions: `Read(**)`, never `Read(//Users/someone/.../**)`
+- CLI: `./dist/cli.js`, never `/Users/someone/.../dist/cli.js`
+
+Any time you find yourself typing `/Users/` or any other user/host-specific absolute path — stop and use a relative path instead. Standard system paths like `/tmp` are acceptable in tool configuration where relative paths are not meaningful.
+
+## Project Overview
+
+A three-interface package for the DSBmobile school substitution service. Written in TypeScript, compiled to `dist/` with `tsc`, and runs on Node.js ≥ 22.12.0.
+
+- **SDK** — importable library: `import { DsbmobileClient } from '@udondan/dsbmobile'`
+- **CLI** — `dsbmobile` command with subcommands: `mcp`, `substitutions`, `timetables`, `news`, `documents`
+- **MCP server** — `dsbmobile mcp` exposes 4 tools: `get_substitutions`, `get_documents`, `get_news`, `get_timetables`
+
+## Patterns and Architecture
+
+### SDK (`src/index.ts`)
+
+Barrel export — `DsbmobileClient`, `DsbmobileConfig`, `parseSubstitutionHtml`, and all public types. The class takes explicit credentials via constructor:
+
+```ts
+const client = new DsbmobileClient({ username: 'user', password: 'pass' });
+```
+
+### CLI (`src/cli.ts`)
+
+Entry point with `#!/usr/bin/env node` shebang. Uses `commander` for argument parsing. Reads credentials from env vars (`DSB_USERNAME`, `DSB_PASSWORD`) via `loadClient()` and calls the appropriate SDK method or `startMcpServer()`.
+
+### MCP server (`src/mcp.ts`)
+
+Exports `startMcpServer(client: DsbmobileClient): Promise<void>`. Creates a `McpServer`, registers all 4 tools, connects a `StdioServerTransport`. Called by the CLI `mcp` subcommand.
+
+### Error handling
+
+**In service methods** (`src/services/`): catch, check, and re-throw. Already-formatted errors are passed through; raw errors are wrapped:
+
+```ts
+} catch (error) {
+  if (error instanceof Error && error.message.startsWith('Error:')) {
+    throw error;
+  }
+  throw new Error(handleApiError(error), { cause: error });
+}
+```
+
+**In MCP tool handlers** (`src/tools/`): catch and return an MCP error response instead of throwing:
+
+```ts
+} catch (error) {
+  const message = error instanceof Error ? error.message : 'An unexpected error occurred.';
+  return { content: [{ type: 'text', text: message }], isError: true };
+}
+```
+
+**Silent partial failure**: when fetching multiple pages, individual failures are silently skipped with empty `catch {}` to avoid aborting the whole request.
+
+### MCP tool response format
+
+All tools return both human-readable text and structured JSON:
+
+```ts
+return {
+  content: [{ type: 'text', text: finalText }],
+  structuredContent: output,
+};
+```
+
+Responses are truncated at `CHARACTER_LIMIT` (25,000 chars) with an explanatory note appended.
+
+### Zod schemas
+
+Tool input validation uses Zod:
+
+- No-argument tools: `z.object({}).strict()`
+- Optional string fields: `z.string().optional().describe('...')`
+
+### Class design
+
+- Single class `DsbmobileClient` with `private readonly` fields
+- Constructor takes `DsbmobileConfig { username, password }` — no env var reading
+- Token caching with lazy authentication via `ensureAuthenticated()` guard pattern
+- Token reused for the lifetime of the client instance
+
+### HTML parsing
+
+HTML is parsed with regex + `matchAll` — no DOM parser or third-party HTML library (no cheerio). HTML entities are decoded via the custom `decodeHtmlEntities()` helper.
+
+## Project Structure
+
+```text
+src/
+  index.ts           # SDK entry point: exports DsbmobileClient + types
+  cli.ts             # CLI entry point with shebang (commander)
+  mcp.ts             # MCP server function: startMcpServer()
+  constants.ts       # API URLs, env var names, limits
+  types.ts           # All TypeScript interfaces
+  services/
+    dsbmobile.ts     # DsbmobileClient
+    items.ts         # Parsers for the API items (timetables, news, documents)
+    parser.ts        # parseSubstitutionHtml() + mergeConsecutivePeriods()
+  tools/
+    shared.ts        # Response helpers + registerListTool()
+    documents.ts     # get_documents tool
+    news.ts          # get_news tool
+    substitutions.ts # get_substitutions tool
+    timetables.ts    # get_timetables tool
+  utils/
+    errors.ts        # Error message helpers
+dist/                # Compiled output (generated by tsc)
+tests/
+  fixtures/                 # HTML fixtures for parser tests
+  api.integration.test.ts   # Integration tests (live API, only with credentials)
+  cli.test.ts               # Runs the compiled CLI (help, version, credential checks)
+  cli.commands.test.ts      # CLI commands with a mocked client
+  client.test.ts            # DsbmobileClient with mocked axios
+  errors.test.ts            # Error messages
+  mcp.test.ts               # MCP server setup
+  parser.test.ts            # HTML parser
+  periods.test.ts           # mergeConsecutivePeriods()
+  sdk.test.ts               # SDK exports
+  shim.test.ts              # Structure of the dist/ output
+  tools.test.ts             # The 4 MCP tools
+```
+
+## Git Workflow
+
+- Never commit directly to the `main` branch
+- Always show `git diff --cached` and confirm the commit message before committing
+- Never push without explicit user confirmation
