@@ -85,6 +85,6 @@
   },
   "overrides": {
     "katex": "0.19.1",
-    "minimatch": "11.0.11"
+    "minimatch": "11.0.12"
   }
 }
