@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.2](https://github.com/udondan/dsbmobile/compare/v1.6.1...v1.6.2) (2026-12-14)
+
+
+### Dependencies
+
+* **deps:** update node.js to 86e5f87 ([#209](https://github.com/udondan/dsbmobile/issues/209)) ([120c312](https://github.com/udondan/dsbmobile/commit/120c312a70ae5614b7a76914bdc4d3088eecc58e))
+
 ## [1.6.1](https://github.com/udondan/dsbmobile/compare/v1.6.0...v1.6.1) (2026-12-10)
 
 
