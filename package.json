@@ -78,7 +78,7 @@
     "eslint-plugin-unicorn": "81.0.2",
     "mcp-tdqs": "0.2.0",
     "oxlint": "1.98.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "oxlint-tsgolint": "7.1.2000",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
