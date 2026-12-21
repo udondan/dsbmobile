@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.3](https://github.com/udondan/dsbmobile/compare/v1.6.2...v1.6.3) (2026-12-21)
+
+
+### Dependencies
+
+* **deps:** update dependency @modelcontextprotocol/sdk to v1.32.3 ([#230](https://github.com/udondan/dsbmobile/issues/230)) ([cb07731](https://github.com/udondan/dsbmobile/commit/cb07731d416b0b1421a1263bbb5c180cd8fc9a96))
+* **deps:** update node.js to 5f34ae8 ([#229](https://github.com/udondan/dsbmobile/issues/229)) ([1d412bd](https://github.com/udondan/dsbmobile/commit/1d412bd417a0a2f1c9087c1c65d32b3ab1a8ed31))
+
 ## [1.6.2](https://github.com/udondan/dsbmobile/compare/v1.6.1...v1.6.2) (2026-12-14)
 
 
