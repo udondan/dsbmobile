@@ -53,10 +53,12 @@ npm audit signatures
 ```
 
 The Docker image `udondan/dsbmobile` is signed with cosign, keyless through
-GitHub OIDC, by the publish workflow of this repository:
+GitHub OIDC, by the publish workflow of this repository. A release run signs
+with the release tag in the identity; a run started by hand from `main` to
+finish a release signs with `refs/heads/main`:
 
 ```sh
 cosign verify udondan/dsbmobile:latest \
-  --certificate-identity-regexp '^https://github\.com/udondan/dsbmobile/\.github/workflows/publish\.yml@refs/tags/v' \
+  --certificate-identity-regexp '^https://github\.com/udondan/dsbmobile/\.github/workflows/publish\.yml@refs/(tags/v|heads/main$)' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```

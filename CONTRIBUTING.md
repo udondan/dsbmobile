@@ -128,10 +128,14 @@ Bun on the version of the Bun image there. Change them together.
 
 ## Documentation
 
-The README is in German, `SECURITY.md` and this file are in English. When you
-change commands, tools, options or environment variables, update the README
-in the same pull request, and `docker-mcp.yml` and `server.json` where they
-describe them.
+The README is in German; `SECURITY.md`, `DOCKERHUB.md` and this file are in
+English. When you change commands, tools, options or environment variables,
+update the README in the same pull request, and `SECURITY.md`,
+`DOCKERHUB.md`, `docker-mcp.yml` and `server.json` where they describe them.
+
+`DOCKERHUB.md` is the page of the image on Docker Hub (quick start,
+variables, MCP tools, tags; at most 25,000 bytes, absolute links only). The
+publish workflow sets it on every release.
 
 ## Commits
 
