@@ -156,10 +156,15 @@ jobs:
         id: existing
         run: |
           version=${TAG#v}
-          if manifest=$(docker buildx imagetools inspect "udondan/dsbmobile:$version" --format '{{json .Manifest}}' 2>/dev/null); then
+          # Only "not found" means there is no image; other errors stop the run.
+          if manifest=$(docker buildx imagetools inspect "udondan/dsbmobile:$version" --format '{{json .Manifest}}' 2>"$RUNNER_TEMP/inspect.log"); then
             digest=$(jq -r .digest <<<"$manifest")
             echo "::notice::udondan/dsbmobile:$version exists already ($digest), the push is skipped."
             echo "digest=$digest" >>"$GITHUB_OUTPUT"
+          elif ! grep -q ': not found' "$RUNNER_TEMP/inspect.log"; then
+            cat "$RUNNER_TEMP/inspect.log"
+            echo "::error::Docker Hub could not be asked for udondan/dsbmobile:$version."
+            exit 1
           fi
 
       # The image takes the compiled dist/, it doesn't compile TypeScript itself.

@@ -18,7 +18,7 @@ The image contains the `dsbmobile` CLI. Without arguments, it starts the MCP ser
 | `DSB_PASSWORD` | yes      | DSBmobile password                                                                   |
 | `DSB_CLASS`    | no       | Default class filter for substitutions (e.g. `07b`), can be overridden in every call |
 
-`-e NAME` without a value passes the variable from your shell.
+`-e NAME` without a value passes the variable from your shell, where it has to be exported.
 
 ## CLI
 
