@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.4](https://github.com/udondan/dsbmobile/compare/v1.6.3...v1.6.4) (2026-12-26)
+
+
+### Dependencies
+
+* **deps:** update dependency axios to v1.23.0 ([#245](https://github.com/udondan/dsbmobile/issues/245)) ([47d9e30](https://github.com/udondan/dsbmobile/commit/47d9e301eac016a81a698cffb20534b5525a899d))
+
 ## [1.6.3](https://github.com/udondan/dsbmobile/compare/v1.6.2...v1.6.3) (2026-12-21)
 
 
