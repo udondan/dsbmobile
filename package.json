@@ -71,7 +71,7 @@
   "devDependencies": {
     "@modelcontextprotocol/inspector": "2.21.0",
     "@types/node": "26.6.12",
-    "@typescript-eslint/parser": "8.78.0",
+    "@typescript-eslint/parser": "8.79.0",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "eslint-plugin-oxlint": "1.100.0",
